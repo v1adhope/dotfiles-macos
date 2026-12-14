@@ -15,9 +15,9 @@ source ${ZINIT_HOME}/zinit.zsh
 
 # Before prompt
 zinit light-mode depth=1 for \
-    romkatv/powerlevel10k \
+  romkatv/powerlevel10k \
   atload"export ZVM_CURSOR_STYLE_ENABLED=false" \
-    jeffreytse/zsh-vi-mode \
+  jeffreytse/zsh-vi-mode
 
 # After prompt
 function zsh_history_bindkeys {
@@ -29,9 +29,9 @@ function zsh_history_bindkeys {
 
 zinit wait lucid light-mode depth=1 for \
   atinit"zicompinit; zicdreplay" \
-    zdharma-continuum/fast-syntax-highlighting \
+  zdharma-continuum/fast-syntax-highlighting \
   atload"zsh_history_bindkeys" \
-    zsh-users/zsh-history-substring-search
+  zsh-users/zsh-history-substring-search
 
 ### User ###
 
@@ -50,6 +50,7 @@ source $HOME/.private
 # Homebrew
 export HOMEBREW_NO_ENV_HINTS=1
 export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_NO_AUTO_UPDATE=1
 
 # Scripts
 export PATH=$HOME/.local/scripts/executables:$PATH
@@ -89,6 +90,7 @@ alias artisan="php artisan"
 alias macfixpostgres14="rm -rf /usr/local/var/postgresql@14/postmaster.pid"
 
 ### Loads ###
+export PATH="$HOME/.local/bin:$PATH"
 
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/rat/.docker/completions $fpath)

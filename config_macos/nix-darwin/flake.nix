@@ -33,15 +33,14 @@
         alacritty
         tmux
         skimpdf
-        telegram-desktop
         homebank
         qbittorrent
 
         (with dotnetCorePackages;
           combinePackages [
+            dotnet-sdk
             dotnet-sdk_10
             dotnet-sdk_9
-            dotnet-sdk
             dotnet-sdk_7
             dotnet-sdk_6
           ])
@@ -66,7 +65,7 @@
 
       # Used for backwards compatibility, please read the changelog before changing.
       # $ darwin-rebuild changelog
-      system.stateVersion = 6;
+      system.stateVersion = 7;
 
       # See https://mynixos.com/nix-darwin/options/system.defaults
       system.defaults = {
@@ -99,12 +98,12 @@
         NSGlobalDomain.AppleShowScrollBars = "Always";
         NSGlobalDomain.AppleTemperatureUnit = "Celsius";
         dock.persistent-apps = [
+          "/Applications/Double Commander.app"
           "/Applications/KeePassium.app"
           "/Applications/Obsidian.app"
-          "${pkgs.skimpdf}/Applications/Skim.app"
+          "/Applications/Readest.app"
           "/Applications/Spotify.app"
           "/Applications/Google Chrome.app"
-          "${pkgs.telegram-desktop}/Applications/Telegram.app"
           "/Applications/Insomnia.app"
           "/Applications/Rider.app"
           "/Applications/DataGrip.app"
@@ -127,6 +126,11 @@
 
       homebrew = {
         enable = true;
+        onActivation = {
+          cleanup = "zap";
+          autoUpdate = false;
+          upgrade = true;
+        };
         taps = [
           "nikitabobko/tap"
           "isen-ng/dotnet-sdk-versions"
@@ -147,19 +151,21 @@
           "windows-app"
           "android-platform-tools"
           "obsidian"
-          "balenaetcher"
+          "etcher"
           "firefox"
           "google-chrome"
-          "dropbox"
+          "syncthing-app"
           "keka"
           "appcleaner"
           "monitorcontrol"
-          "amneziavpn"
+          "onexrayse"
           "spotify"
           "mono-mdk"
           "iina"
           "cyberduck"
           "obs"
+          "double-commander"
+          "readest"
         ];
         brews = [
           "neovim"
@@ -208,6 +214,8 @@
           "tnftp"
           "nmap"
           "anomalyco/tap/opencode"
+          "mkvtoolnix"
+          "swag"
         ];
         masApps = {
           "Numbers" = 409203825;
@@ -216,9 +224,6 @@
           "KeePassium" = 1435127111;
           "Amphetamine" = 937984704;
         };
-        onActivation.cleanup = "zap";
-        onActivation.autoUpdate = true;
-        onActivation.upgrade = true;
       };
     };
   in {

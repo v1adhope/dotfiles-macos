@@ -1,0 +1,3 @@
+[submodule "nvim"]
+	path = config_macos/nvim
+	url = git@github.com:v1adhope/nvim.git
